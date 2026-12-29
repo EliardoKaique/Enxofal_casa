@@ -25,7 +25,7 @@ export function saveData(data: AppData) { localStorage.setItem(KEY, JSON.stringi
 export function exportCSV(items: AppData['items'], rooms: Room[]) {
   const header = ['Item','Cômodo','Quantidade','Comprados','Status','Prioridade','Preço estimado','Preço pago','Loja','Data da compra','Link','Observações']
   const rows = items.map(i => [i.name, rooms.find(r=>r.id===i.roomId)?.name ?? '', i.quantity, i.boughtQty, i.status, i.priority, i.estimatedPrice, i.paidPrice, i.store, i.purchaseDate, i.url, i.notes])
-  const csv = [header,...rows].map(row=>row.map(v=>`"${String(v ?? '').replaceAll('"','""')}"`).join(';')).join('\n')
+  const csv = [header,...rows].map(row=>row.map(v=>`"${String(v ?? '').replace(/"/g,'""')}"`).join(';')).join('\n')
   const blob = new Blob(['\ufeff'+csv], {type:'text/csv;charset=utf-8;'})
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'casa-nova-enxoval.csv'; a.click(); URL.revokeObjectURL(a.href)
 }
